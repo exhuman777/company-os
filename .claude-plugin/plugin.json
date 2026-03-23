@@ -1,0 +1,9 @@
+{
+  "name": "company-os",
+  "version": "1.0.0",
+  "description": "AI agents running your company — 6 agents, 8 skills, 6 commands with Source Verification Protocol. Zero hallucination by design.",
+  "author": {
+    "name": "exhuman777"
+  },
+  "keywords": ["business", "operations", "content", "seo", "analytics", "agents", "no-hallucination"]
+}

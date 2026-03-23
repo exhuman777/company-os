@@ -1,0 +1,24 @@
+{
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "Review the response you're about to deliver. Check: (1) Does it contain external-world claims (company data, metrics, trends, pricing, market info)? (2) If yes, does it include a Sources table with URLs and dates? (3) Are all claims marked with confidence ratings? (4) Are unverified claims flagged as UNVERIFIED? If any external claims lack sources, add a warning: '⚠ SVP Warning: Some claims in this response lack source verification. Treat unverified claims with caution.' Do NOT block the response, just add the warning if needed."
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "If the user's request involves external-world data (competitor info, market data, trends, pricing, metrics, news), remind yourself to use WebSearch for verification and include a Sources table in the output. This is the Source Verification Protocol (SVP)."
+        }
+      ]
+    }
+  ]
+}
