@@ -1,153 +1,95 @@
-# Company OS — Claude Code Plugin
+```text
 
-AI agents running your company. Zero hallucination by design.
+  ___ ___  _ __ ___  _ __   __ _ _ __  _   _        ___  ___
+ / __/ _ \| '_ ` _ \| '_ \ / _` | '_ \| | | |_____ / _ \/ __|
+| (_| (_) | | | | | | |_) | (_| | | | | |_| |_____| (_) \__
+ \___\___/|_| |_| |_| .__/ \__,_|_| |_|\__, |      \___/|___/
+                    |_|                |___/
+```
 
-## What
+<p align="center"><b>AI agents that run your company, with sources for every claim.</b></p>
 
-6 agents, 8 skills, 6 slash commands, 2 hooks. Every output is source-verified with URLs, dates, and confidence ratings via the **Source Verification Protocol (SVP)**.
+## What it is
+
+A Claude Code plugin with 6 specialist agents, 6 slash commands and 9 skills. Every output follows the Source Verification Protocol (SVP): search first, cite with URL and date, rate confidence, flag what you could not verify.
+
+## Why
+
+Agents invent plausible numbers about competitors, trends and markets. Company OS makes that visible. Each deliverable ends with a Sources table. Unsourced claims get marked `UNVERIFIED`.
 
 ## Install
 
-```bash
-# Register marketplace
-# Add to ~/.claude/plugins/known_marketplaces.json:
-# "company-os": { "source": { "source": "directory", "path": "/path/to/company-os" }, ... }
-
-# Then install
-claude plugin install company-os@company-os --scope user
-```
-
-Or clone + manual install:
-```bash
-git clone git@github.com:exhuman777/company-os.git ~/company-os
-# Copy to cache + register in installed_plugins.json
-```
-
-## Commands
-
-| Command | What |
-|---------|------|
-| `/daily-brief` | Morning briefing: priorities, deadlines, news pulse, decisions needed |
-| `/weekly-plan` | Week plan: content calendar, metrics review, strategic focus |
-| `/trend-scan [niche]` | Scan news, score topics (TRS), deliver top 5 verified trends |
-| `/content-calendar [week]` | Plan weekly content across platforms with repurposing chain |
-| `/competitor-scan [target]` | Competitive intelligence: profiles, gaps, threats, all sourced |
-| `/seo-audit [url/content]` | On-page SEO + GEO readiness audit with competitor comparison |
-
-## Agents
-
-| Agent | Color | Role |
-|-------|-------|------|
-| `coo` | Green | Routes tasks, QC, pipeline management |
-| `trend-scout` | Cyan | News scanning, topic scoring |
-| `market-researcher` | Yellow | Competitor intelligence, market gaps |
-| `content-writer` | Magenta | Voice-matched writing, anti-AI-slop |
-| `data-analyst` | Blue | Metrics tracking, anomaly detection, reports |
-| `web-designer` | Red | Dashboards, automation, infrastructure |
-
-## Skills (auto-triggered)
-
-| Skill | Triggers On |
-|-------|-------------|
-| `source-verification` | ANY output with external claims (always active) |
-| `revenue-filter` | Evaluating ideas, features, opportunities |
-| `content-voice` | Writing any external content |
-| `metrics-methodology` | Tracking, reporting, KPIs |
-| `seo-optimization` | Content optimization, keyword work |
-| `lead-gen-funnels` | Funnel design, DM flows, CTAs |
-| `social-media-ops` | Content calendar, posting strategy |
-| `trend-scanning` | News monitoring, topic scoring |
-
-## Source Verification Protocol (SVP)
-
-Core differentiator. Every output must:
-
-1. **WebSearch** before any external claim
-2. **Cite** every source: `[Title](URL) — YYYY-MM-DD`
-3. **Rate** confidence: `HIGH` (multiple sources) / `MEDIUM` (single credible) / `LOW` (blog/social)
-4. **Flag** unknowns: `UNVERIFIED: [claim]`
-5. **Date** everything: no undated metrics or facts
-
-Hooks enforce SVP on `Stop` (output check) and `UserPromptSubmit` (input reminder).
-
-## File Map
-
-```
-company-os/
-├── .claude-plugin/plugin.json      # Manifest
-├── CLAUDE.md                       # Plugin brain (SVP rules, role map)
-├── agents/                         # 6 specialist subagents
-│   ├── coo.md
-│   ├── trend-scout.md
-│   ├── market-researcher.md
-│   ├── content-writer.md
-│   ├── data-analyst.md
-│   └── web-designer.md
-├── commands/                       # 6 slash commands
-│   ├── daily-brief.md
-│   ├── weekly-plan.md
-│   ├── trend-scan.md
-│   ├── content-calendar.md
-│   ├── competitor-scan.md
-│   └── seo-audit.md
-├── skills/                         # 8 auto-triggered skills
-│   ├── source-verification/        # CORE: no-hallucination enforcer
-│   │   ├── SKILL.md
-│   │   └── references/verification-protocol.md
-│   ├── revenue-filter/             # Business Strategist lens
-│   │   ├── SKILL.md
-│   │   └── references/frameworks.md
-│   ├── content-voice/              # Content Writer voice rules
-│   │   ├── SKILL.md
-│   │   └── references/voice-guide.md
-│   ├── metrics-methodology/        # Data Analyst methods
-│   │   ├── SKILL.md
-│   │   └── references/kpi-frameworks.md
-│   ├── seo-optimization/           # SEO methodology
-│   │   ├── SKILL.md
-│   │   └── references/seo-checklist.md
-│   ├── lead-gen-funnels/           # Lead Gen patterns
-│   │   ├── SKILL.md
-│   │   └── references/funnel-patterns.md
-│   ├── social-media-ops/           # Social Media operations
-│   │   ├── SKILL.md
-│   │   └── references/platform-guide.md
-│   └── trend-scanning/             # Trend monitoring
-│       ├── SKILL.md
-│       └── references/trend-sources.md
-├── hooks/hooks.json                # SVP enforcement hooks
-└── scripts/verify-sources.sh       # CLI source verification tool
-```
-
-## Testing
+Load it for one session:
 
 ```bash
-# Start Claude Code with plugin
-claude --plugin-dir ~/company-os
-
-# Test commands
-/trend-scan "AI agents"
-/daily-brief
-/competitor-scan "notion"
-/seo-audit https://example.com "target keyword"
-
-# Test source verification script
-bash ~/company-os/scripts/verify-sources.sh output.md
+git clone https://github.com/exhuman777/company-os.git
+claude --plugin-dir ./company-os
 ```
 
-## Customization
+## Usage
 
-### Voice Profile
-Create `~/.claude/company-os-voice.local.md` with your voice profile (tone spectrum, vocabulary, examples). Content Writer agent reads this before writing.
+```text
+> /trend-scan "AI agents"
+> /competitor-scan "notion"
+> /seo-audit https://example.com "target keyword"
+```
 
-### Niche Config
-Commands like `/trend-scan` accept niche as argument. For persistent niche config, set in your project CLAUDE.md.
+| Command | What it does |
+|---------|--------------|
+| `/daily-brief` | Priorities, deadlines, news pulse, decisions needed |
+| `/weekly-plan` | Content calendar, metrics review, strategic focus |
+| `/trend-scan [niche]` | Scores news topics, returns the top 5 with sources |
+| `/content-calendar [week]` | Weekly plan across platforms |
+| `/competitor-scan [target]` | Profiles, gaps, threats |
+| `/seo-audit [url]` | On-page SEO and GEO readiness |
 
-## Architecture
+Check any markdown output against SVP:
 
-Built following Anthropic's plugin best practices:
-- **Progressive disclosure**: SKILL.md lean (~1500-2000 words), details in references/
-- **Third-person triggers**: "This skill should be used when..."
-- **Imperative writing**: verb-first instructions
-- **Color-coded agents**: visual distinction in terminal
-- **Prompt hooks**: SVP enforcement without blocking
+```bash
+bash company-os/scripts/verify-sources.sh output.md
+```
+
+Voice: put your profile in `~/.claude/company-os-voice.local.md`. The content writer reads it before writing.
+
+## How it works
+
+The `coo` agent routes tasks to specialists. Skills trigger by context. Two prompt hooks enforce SVP without blocking:
+
+```text
+request --> coo --> specialist agent --> WebSearch --> Sources table
+              ^                                            |
+              +---- hooks: UserPromptSubmit, Stop ---------+
+```
+
+SVP rules:
+
+1. Search before any external claim.
+2. Cite every source with title, URL and date.
+3. Rate confidence: `HIGH`, `MEDIUM` or `LOW`.
+4. Flag unknowns. Never fill gaps.
+5. Date every metric.
+
+The `Stop` hook adds a warning when sources are missing. The `UserPromptSubmit` hook reminds the agent to verify.
+
+## What is inside
+
+```text
+agents/     coo, trend-scout, market-researcher, content-writer,
+            data-analyst, web-designer
+commands/   daily-brief, weekly-plan, trend-scan,
+            content-calendar, competitor-scan, seo-audit
+skills/     source-verification, revenue-filter, content-voice,
+            metrics-methodology, seo-optimization, lead-gen-funnels,
+            social-media-ops, trend-scanning, autocompany
+hooks/      hooks.json (SVP checks)
+scripts/    verify-sources.sh
+CLAUDE.md   SVP rules and role map
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+## Author
+
+[github.com/exhuman777](https://github.com/exhuman777)
